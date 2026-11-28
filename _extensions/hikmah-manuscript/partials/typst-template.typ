@@ -38,7 +38,9 @@
       name
     }
   })
-  if parts.len() == 1 {
+  if parts.len() == 0 {
+    none
+  } else if parts.len() == 1 {
     parts.at(0)
   } else if parts.len() == 2 {
     parts.join([ and ])
@@ -360,26 +362,28 @@
       }
     })
 
-    v(double-spacing)
+    if authors != none and authors.len() > 0 {
+      v(double-spacing)
 
-    let (unique-affs, aff-nums) = process-affiliations(authors)
-    let show-super = unique-affs.len() > 1
+      let (unique-affs, aff-nums) = process-affiliations(authors)
+      let show-super = unique-affs.len() > 1
 
-    align(center, format-author-line(authors, aff-nums, show-super))
+      align(center, format-author-line(authors, aff-nums, show-super))
 
-    parbreak()
+      parbreak()
 
-    if unique-affs.len() > 0 {
-      align(center, {
-        set par(leading: 0.65em, spacing: 0.65em)
-        if show-super {
-          unique-affs.enumerate().map(((i, aff)) =>
-            [#super(str(i + 1)) #aff.at("name")]
-          ).join(parbreak())
-        } else {
-          unique-affs.map(aff => aff.at("name")).join(parbreak())
-        }
-      })
+      if unique-affs.len() > 0 {
+        align(center, {
+          set par(leading: 0.65em, spacing: 0.65em)
+          if show-super {
+            unique-affs.enumerate().map(((i, aff)) =>
+              [#super(str(i + 1)) #aff.at("name")]
+            ).join(parbreak())
+          } else {
+            unique-affs.map(aff => aff.at("name")).join(parbreak())
+          }
+        })
+      }
     }
 
     if published != none {
